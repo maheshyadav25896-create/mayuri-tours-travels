@@ -249,35 +249,41 @@ section{padding:55px 6%}
 
 <a class="float-wa" href="https://wa.me/918446164193" target="_blank">WhatsApp</a>
 
+
 <script>
-document.getElementById("bookingForm").addEventListener("submit",function(e){
-e.preventDefault();
+document.getElementById("bookingForm").addEventListener("submit", function(e) {
+    e.preventDefault();
 
-const name=document.getElementById("customerName").value.trim();
-const mobile=document.getElementById("mobile").value.trim();
-const service=document.getElementById("service").value;
-const pickup=document.getElementById("pickup").value.trim();
-const drop=document.getElementById("drop").value.trim();
-const date=document.getElementById("journeyDate").value;
-const time=document.getElementById("pickupTime").value;
-const vehicle=document.getElementById("vehicle").value;
-const message=document.getElementById("message").value.trim();
+    const name = document.getElementById("customerName").value.trim();
+    const mobile = document.getElementById("mobile").value.trim();
+    const service = document.getElementById("service").value;
+    const pickup = document.getElementById("pickup").value.trim();
+    const drop = document.getElementById("drop").value.trim();
+    const date = document.getElementById("journeyDate").value;
+    const time = document.getElementById("pickupTime").value;
+    const vehicle = document.getElementById("vehicle").value;
+    const message = document.getElementById("message").value.trim();
 
-const text=
-"Hello Mayuri Tours & Travels, I want to book a cab.%0A%0A"+
-"Customer Name: "+encodeURIComponent(name)+"%0A"+
-"Mobile: "+encodeURIComponent(mobile)+"%0A"+
-"Service: "+encodeURIComponent(service)+"%0A"+
-"Pickup: "+encodeURIComponent(pickup)+"%0A"+
-"Drop: "+encodeURIComponent(drop)+"%0A"+
-"Journey Date: "+encodeURIComponent(date)+"%0A"+
-"Pickup Time: "+encodeURIComponent(time)+"%0A"+
-"Vehicle: "+encodeURIComponent(vehicle)+"%0A"+
-"Additional Information: "+encodeURIComponent(message);
+    const bookingMessage =
+`NEW CAB BOOKING - MAYURI TOURS & TRAVELS
 
-window.open("https://wa.me/918446164193?text="+text,"_blank");
+Customer Name: ${name}
+Mobile Number: ${mobile}
+Service: ${service}
+Pickup Location: ${pickup}
+Drop Location: ${drop}
+Journey Date: ${date}
+Pickup Time: ${time}
+Vehicle: ${vehicle}
+Additional Information: ${message}`;
+
+    const whatsappURL = "https://wa.me/918446164193?text=" +
+        encodeURIComponent(bookingMessage);
+
+    window.location.href = whatsappURL;
 });
 </script>
+
 
 </body>
 </html>
