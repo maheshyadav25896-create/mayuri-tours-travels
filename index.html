@@ -410,5 +410,109 @@ Please confirm my booking.`;
 })();
 </script>
 
+<style>
+.booking-section {
+  background: #111;
+  border: 1px solid #c9a34a;
+  border-radius: 15px;
+  padding: 22px;
+  margin: 30px auto;
+  max-width: 600px;
+  color: white;
+}
+.booking-section h2 {
+  color: #d6b45c;
+  text-align: center;
+}
+.booking-section input,
+.booking-section select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  margin: 8px 0 14px;
+  border: 1px solid #c9a34a;
+  border-radius: 7px;
+  background: #202020;
+  color: white;
+  font-size: 15px;
+}
+.booking-section label {
+  color: #ddd;
+}
+.booking-section button {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(90deg,#b38a32,#f1d58b);
+  color: #111;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+}
+</style>
+
+<section class="booking-section" id="online-booking">
+  <h2>ONLINE CAB BOOKING</h2>
+  <p style="text-align:center;color:#ccc;">
+    Book your comfortable journey with Mayuri Tours & Travels
+  </p>
+
+  <form id="cabBooking">
+    <label>Customer Name</label>
+    <input id="custName" required placeholder="Enter your name">
+
+    <label>Mobile Number</label>
+    <input id="custPhone" type="tel" required
+    pattern="[0-9]{10}" maxlength="10"
+    placeholder="10 digit mobile number">
+
+    <label>Pickup Location</label>
+    <input id="pickup" required placeholder="Pickup address">
+
+    <label>Drop Location</label>
+    <input id="drop" required placeholder="Drop address">
+
+    <label>Journey Date</label>
+    <input id="journeyDate" type="date" required>
+
+    <label>Pickup Time</label>
+    <input id="pickupTime" type="time" required>
+
+    <label>Select Your Car</label>
+    <select id="carType" required>
+      <option value="">Choose Vehicle</option>
+      <option>Sedan</option>
+      <option>Ertiga</option>
+      <option>Innova Crysta</option>
+      <option>13 Seater AC</option>
+    </select>
+
+    <button type="submit">BOOK CAB ON WHATSAPP</button>
+  </form>
+</section>
+
+<script>
+document.getElementById("cabBooking").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const message =
+`NEW CAB BOOKING - MAYURI TOURS & TRAVELS
+
+Name: ${document.getElementById("custName").value}
+Mobile: ${document.getElementById("custPhone").value}
+Pickup: ${document.getElementById("pickup").value}
+Drop: ${document.getElementById("drop").value}
+Date: ${document.getElementById("journeyDate").value}
+Time: ${document.getElementById("pickupTime").value}
+Vehicle: ${document.getElementById("carType").value}`;
+
+  window.open(
+    "https://wa.me/918446164193?text=" + encodeURIComponent(message),
+    "_blank"
+  );
+});
+</script>
+
 </body>
 </html>
