@@ -199,5 +199,216 @@ section{padding:60px 6%}
 <p>Your Journey, Our Priority.</p>
 </footer>
 
+<!-- MAYURI TOURS & TRAVELS - BOOKING SYSTEM -->
+<section id="online-booking">
+<style>
+#online-booking {
+  background:#090909;
+  color:#fff;
+  padding:30px 16px;
+  font-family:Arial,sans-serif;
+}
+#online-booking .booking-card {
+  max-width:650px;
+  margin:auto;
+  border:1px solid #c9a34a;
+  border-radius:15px;
+  padding:22px;
+  background:#151515;
+}
+#online-booking h2 {
+  color:#e4bd62;
+  text-align:center;
+  margin:0 0 8px;
+}
+#online-booking .sub {
+  text-align:center;
+  color:#bbb;
+  margin-bottom:22px;
+}
+#online-booking label {
+  display:block;
+  color:#e4bd62;
+  margin:14px 0 7px;
+}
+#online-booking input,
+#online-booking select {
+  width:100%;
+  padding:13px;
+  border:1px solid #555;
+  border-radius:7px;
+  background:#222;
+  color:white;
+  box-sizing:border-box;
+  font-size:15px;
+}
+#online-booking .seats {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:12px;
+}
+#online-booking .seat {
+  flex:1;
+  min-width:100px;
+  padding:13px 7px;
+  background:#252525;
+  color:white;
+  border:1px solid #c9a34a;
+  border-radius:8px;
+  cursor:pointer;
+}
+#online-booking .seat.active {
+  background:#c9a34a;
+  color:#111;
+}
+#online-booking .total {
+  color:#e4bd62;
+  font-size:20px;
+  text-align:center;
+  margin:20px 0;
+}
+#online-booking .book-btn {
+  display:block;
+  width:100%;
+  padding:15px;
+  border:0;
+  border-radius:8px;
+  background:#c9a34a;
+  color:#111;
+  font-size:17px;
+  font-weight:bold;
+  cursor:pointer;
+}
+</style>
+
+<div class="booking-card">
+<h2>ONLINE CAB BOOKING</h2>
+<div class="sub">MAYURI TOURS & TRAVELS</div>
+
+<form id="mayuriForm">
+
+<label>Customer Name *</label>
+<input id="customerName" required placeholder="Enter your name">
+
+<label>Mobile Number *</label>
+<input id="customerPhone" type="tel" required placeholder="Mobile number">
+
+<label>Booking Service *</label>
+<select id="service">
+<option>Sharing</option>
+<option>One Way</option>
+<option>Airport Drop</option>
+<option>Fleet (Per KM)</option>
+<option>Nashik Darshan</option>
+<option>Packages</option>
+<option>Buses Inquiry</option>
+</select>
+
+<label>Journey Route *</label>
+<select id="route">
+<option>Nashik to Pune</option>
+<option>Pune to Nashik</option>
+<option>Nashik to Mumbai</option>
+<option>Mumbai to Nashik</option>
+<option>Other Route</option>
+</select>
+
+<label>Pickup Point *</label>
+<input id="pickup" required placeholder="Enter pickup location">
+
+<label>Drop Point *</label>
+<input id="drop" required placeholder="Enter drop location">
+
+<label>Travel Date *</label>
+<input id="travelDate" type="date" required>
+
+<label>Vehicle / Service *</label>
+<select id="vehicle">
+<option>Ertiga (6 Seater)</option>
+<option>Dzire / Aura (4 Seater)</option>
+<option>Innova</option>
+<option>Innova Crysta</option>
+<option>13 Seater AC Traveller</option>
+</select>
+
+<label>Choose Travel Time *</label>
+<select id="travelTime" required>
+<option value="">Select Time</option>
+<option>04:00 AM</option>
+<option>04:30 AM</option>
+<option>04:45 AM</option>
+<option>01:00 PM</option>
+<option>01:15 PM</option>
+<option>01:30 PM</option>
+<option>Other / Confirm on WhatsApp</option>
+</select>
+
+<label>Select Your Seat</label>
+<div class="seats">
+<button type="button" class="seat" data-price="750">F1 Front<br>₹750</button>
+<button type="button" class="seat" data-price="550">M1 Left<br>₹550</button>
+<button type="button" class="seat" data-price="550">M2 Mid<br>₹550</button>
+</div>
+
+<div class="total">
+Total: ₹<span id="seatTotal">0</span>
+</div>
+
+<button class="book-btn" type="submit">
+BOOK NOW ON WHATSAPP
+</button>
+</form>
+</div>
+</section>
+
+<script>
+(function(){
+ const seats = document.querySelectorAll('#online-booking .seat');
+ const total = document.getElementById('seatTotal');
+
+ seats.forEach(function(seat){
+   seat.addEventListener('click',function(){
+     seat.classList.toggle('active');
+     let sum = 0;
+     document.querySelectorAll('#online-booking .seat.active')
+       .forEach(function(s){
+         sum += Number(s.dataset.price);
+       });
+     total.textContent = sum;
+   });
+ });
+
+ document.getElementById('mayuriForm').addEventListener('submit',function(e){
+   e.preventDefault();
+
+   const selected = [];
+   document.querySelectorAll('#online-booking .seat.active')
+     .forEach(function(s){
+       selected.push(s.innerText.replace('\n',' '));
+     });
+
+   const details =
+`MAYURI TOURS & TRAVELS - BOOKING REQUEST
+
+Customer: ${document.getElementById('customerName').value}
+Mobile: ${document.getElementById('customerPhone').value}
+Service: ${document.getElementById('service').value}
+Route: ${document.getElementById('route').value}
+Pickup: ${document.getElementById('pickup').value}
+Drop: ${document.getElementById('drop').value}
+Date: ${document.getElementById('travelDate').value}
+Vehicle: ${document.getElementById('vehicle').value}
+Time: ${document.getElementById('travelTime').value}
+Seats: ${selected.join(', ') || 'Not selected'}
+Seat Total: ₹${total.textContent}
+
+Please confirm my booking.`;
+
+   window.open('https://wa.me/918446164193?text='+encodeURIComponent(details),'_blank');
+ });
+})();
+</script>
+
 </body>
 </html>
